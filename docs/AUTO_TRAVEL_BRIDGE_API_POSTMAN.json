@@ -1,0 +1,1033 @@
+{
+	"info": {
+		"_postman_id": "autotravel-bridge-api",
+		"name": "AutoTravel Bridge API",
+		"description": "API complète pour la plateforme AutoTravel Bridge - Connexion des agences de voyage aux systèmes GDS et passerelles de paiement",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "autotravel-bridge"
+	},
+	"item": [
+		{
+			"name": "🔐 Authentification",
+			"item": [
+				{
+					"name": "Inscription Agence",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Agence Voyages Plus\",\n  \"email\": \"contact@agencevoyagesplus.com\",\n  \"password\": \"MotDePasse123!\",\n  \"password_confirmation\": \"MotDePasse123!\",\n  \"phone\": \"+33123456789\",\n  \"address\": \"123 Rue de la Paix, 75001 Paris\",\n  \"country\": \"France\",\n  \"commission_rate\": 5.0,\n  \"business_type\": \"travel_agency\",\n  \"tax_id\": \"FR12345678901\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"register"
+							]
+						},
+						"description": "Inscription d'une nouvelle agence de voyage"
+					},
+					"response": []
+				},
+				{
+					"name": "Connexion Agence",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"contact@agencevoyagesplus.com\",\n  \"password\": \"MotDePasse123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"login"
+							]
+						},
+						"description": "Connexion d'une agence et obtention du token d'authentification"
+					},
+					"response": []
+				},
+				{
+					"name": "Déconnexion Agence",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"logout"
+							]
+						},
+						"description": "Déconnexion de l'agence et invalidation du token"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints d'authentification pour les agences"
+		},
+		{
+			"name": "👤 Profil Agence",
+			"item": [
+				{
+					"name": "Récupérer le Profil",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"profile"
+							]
+						},
+						"description": "Récupération des informations du profil de l'agence"
+					},
+					"response": []
+				},
+				{
+					"name": "Mettre à jour le Profil",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Agence Voyages Plus - Mise à jour\",\n  \"phone\": \"+33123456790\",\n  \"address\": \"456 Avenue des Champs, 75008 Paris\",\n  \"commission_rate\": 6.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"profile"
+							]
+						},
+						"description": "Mise à jour des informations du profil de l'agence"
+					},
+					"response": []
+				}
+			],
+			"description": "Gestion du profil de l'agence"
+		},
+		{
+			"name": "✈️ Recherche de Vols",
+			"item": [
+				{
+					"name": "Rechercher des Vols",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"origin\": \"CDG\",\n  \"destination\": \"JFK\",\n  \"departure_date\": \"2024-02-15\",\n  \"return_date\": \"2024-02-22\",\n  \"passengers\": {\n    \"adults\": 2,\n    \"children\": 1,\n    \"infants\": 0\n  },\n  \"class\": \"economy\",\n  \"provider\": \"sabre\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/flights/search",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flights",
+								"search"
+							]
+						},
+						"description": "Recherche de vols disponibles via les systèmes GDS"
+					},
+					"response": []
+				}
+			],
+			"description": "Recherche de vols via les systèmes GDS"
+		},
+		{
+			"name": "📅 Réservations",
+			"item": [
+				{
+					"name": "Créer une Réservation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"agency_code\": \"AG001\",\n  \"flight_details\": {\n    \"airline\": \"Air France\",\n    \"flight_number\": \"AF001\",\n    \"origin\": \"CDG\",\n    \"destination\": \"JFK\",\n    \"departure_time\": \"2024-02-15T10:00:00Z\",\n    \"arrival_time\": \"2024-02-15T13:00:00Z\",\n    \"class\": \"economy\"\n  },\n  \"passengers\": [\n    {\n      \"type\": \"adult\",\n      \"first_name\": \"Jean\",\n      \"last_name\": \"Dupont\",\n      \"date_of_birth\": \"1985-05-15\",\n      \"passport_number\": \"FR123456789\"\n    },\n    {\n      \"type\": \"adult\",\n      \"first_name\": \"Marie\",\n      \"last_name\": \"Dupont\",\n      \"date_of_birth\": \"1987-08-20\",\n      \"passport_number\": \"FR987654321\"\n    }\n  ],\n  \"customer_name\": \"Jean Dupont\",\n  \"customer_email\": \"jean.dupont@email.com\",\n  \"customer_phone\": \"+33123456789\",\n  \"travel_date\": \"2024-02-15\",\n  \"total_amount\": 1200.00\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/bookings",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"bookings"
+							]
+						},
+						"description": "Création d'une nouvelle réservation"
+					},
+					"response": []
+				},
+				{
+					"name": "Vérifier le Statut d'une Réservation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/bookings/{{booking_reference}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"bookings",
+								"{{booking_reference}}",
+								"status"
+							]
+						},
+						"description": "Vérification du statut d'une réservation par référence"
+					},
+					"response": []
+				},
+				{
+					"name": "Lister les Réservations (Agence)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/bookings?status=pending&date_from=2024-01-01&date_to=2024-12-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"bookings"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending"
+								},
+								{
+									"key": "date_from",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "date_to",
+									"value": "2024-12-31"
+								}
+							]
+						},
+						"description": "Liste des réservations de l'agence avec filtres"
+					},
+					"response": []
+				},
+				{
+					"name": "Détails d'une Réservation (Agence)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/bookings/{{booking_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"bookings",
+								"{{booking_id}}"
+							]
+						},
+						"description": "Détails complets d'une réservation spécifique"
+					},
+					"response": []
+				},
+				{
+					"name": "Confirmer une Réservation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/bookings/{{booking_id}}/confirm",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"bookings",
+								"{{booking_id}}",
+								"confirm"
+							]
+						},
+						"description": "Confirmation d'une réservation"
+					},
+					"response": []
+				},
+				{
+					"name": "Annuler une Réservation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Annulation demandée par le client\",\n  \"refund_requested\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/bookings/{{booking_id}}/cancel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"bookings",
+								"{{booking_id}}",
+								"cancel"
+							]
+						},
+						"description": "Annulation d'une réservation avec raison"
+					},
+					"response": []
+				}
+			],
+			"description": "Gestion des réservations de vols"
+		},
+		{
+			"name": "💳 Paiements",
+			"item": [
+				{
+					"name": "Obtenir les Méthodes de Paiement",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/payment/methods?region=global",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"methods"
+							],
+							"query": [
+								{
+									"key": "region",
+									"value": "global"
+								}
+							]
+						},
+						"description": "Récupération des méthodes de paiement disponibles par région"
+					},
+					"response": []
+				},
+				{
+					"name": "Traiter un Paiement",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"booking_reference\": \"BK1703123456ABC123\",\n  \"payment_method\": \"card\",\n  \"payment_provider\": \"stripe\",\n  \"currency\": \"EUR\",\n  \"payment_method_id\": \"pm_card_visa\",\n  \"return_url\": \"https://monapp.com/payment/success\",\n  \"cancel_url\": \"https://monapp.com/payment/cancel\",\n  \"metadata\": {\n    \"customer_id\": \"12345\",\n    \"booking_type\": \"flight\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/payment/process",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"process"
+							]
+						},
+						"description": "Traitement d'un paiement pour une réservation"
+					},
+					"response": []
+				},
+				{
+					"name": "Vérifier un Paiement",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transaction_id\": \"txn_1234567890\",\n  \"provider\": \"stripe\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/payment/verify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"verify"
+							]
+						},
+						"description": "Vérification du statut d'un paiement"
+					},
+					"response": []
+				},
+				{
+					"name": "Rembourser un Paiement",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transaction_id\": \"txn_1234567890\",\n  \"provider\": \"stripe\",\n  \"amount\": 1200.00,\n  \"reason\": \"Annulation de vol\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/payment/refund",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"refund"
+							]
+						},
+						"description": "Remboursement d'un paiement"
+					},
+					"response": []
+				},
+				{
+					"name": "Statut d'un Paiement",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/payment/status/{{payment_reference}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payment",
+								"status",
+								"{{payment_reference}}"
+							]
+						},
+						"description": "Vérification du statut d'un paiement par référence"
+					},
+					"response": []
+				},
+				{
+					"name": "Lister les Paiements (Agence)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/payments?status=completed&date_from=2024-01-01",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"payments"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "completed"
+								},
+								{
+									"key": "date_from",
+									"value": "2024-01-01"
+								}
+							]
+						},
+						"description": "Liste des paiements de l'agence avec filtres"
+					},
+					"response": []
+				},
+				{
+					"name": "Traiter un Paiement (Agence)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"payment_method\": \"card\",\n  \"payment_provider\": \"stripe\",\n  \"currency\": \"EUR\",\n  \"payment_method_id\": \"pm_card_visa\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/payments/{{payment_id}}/process",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"payments",
+								"{{payment_id}}",
+								"process"
+							]
+						},
+						"description": "Traitement d'un paiement spécifique par l'agence"
+					},
+					"response": []
+				}
+			],
+			"description": "Gestion des paiements et transactions"
+		},
+		{
+			"name": "🌐 GDS (Global Distribution Systems)",
+			"item": [
+				{
+					"name": "Recherche GDS",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/gds/search?origin=CDG&destination=JFK&date=2024-02-15&passengers=2&class=economy&provider=sabre",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"gds",
+								"search"
+							],
+							"query": [
+								{
+									"key": "origin",
+									"value": "CDG"
+								},
+								{
+									"key": "destination",
+									"value": "JFK"
+								},
+								{
+									"key": "date",
+									"value": "2024-02-15"
+								},
+								{
+									"key": "passengers",
+									"value": "2"
+								},
+								{
+									"key": "class",
+									"value": "economy"
+								},
+								{
+									"key": "provider",
+									"value": "sabre"
+								}
+							]
+						},
+						"description": "Recherche dans les systèmes GDS via l'interface agence"
+					},
+					"response": []
+				},
+				{
+					"name": "Vérifier la Disponibilité",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/gds/availability?flight_number=AF001&date=2024-02-15&provider=sabre",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"gds",
+								"availability"
+							],
+							"query": [
+								{
+									"key": "flight_number",
+									"value": "AF001"
+								},
+								{
+									"key": "date",
+									"value": "2024-02-15"
+								},
+								{
+									"key": "provider",
+									"value": "sabre"
+								}
+							]
+						},
+						"description": "Vérification de la disponibilité d'un vol spécifique"
+					},
+					"response": []
+				},
+				{
+					"name": "Créer une Réservation GDS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"booking_id\": 123,\n  \"gds_provider\": \"sabre\",\n  \"flight_segments\": [\n    {\n      \"airline\": \"AF\",\n      \"flight_number\": \"001\",\n      \"origin\": \"CDG\",\n      \"destination\": \"JFK\",\n      \"departure_time\": \"2024-02-15T10:00:00Z\",\n      \"arrival_time\": \"2024-02-15T13:00:00Z\",\n      \"class\": \"Y\"\n    }\n  ],\n  \"passengers\": [\n    {\n      \"type\": \"ADT\",\n      \"first_name\": \"Jean\",\n      \"last_name\": \"Dupont\",\n      \"date_of_birth\": \"1985-05-15\",\n      \"passport_number\": \"FR123456789\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/agencies/gds/booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"agencies",
+								"gds",
+								"booking"
+							]
+						},
+						"description": "Création d'une réservation dans le système GDS"
+					},
+					"response": []
+				}
+			],
+			"description": "Intégration avec les systèmes GDS"
+		},
+		{
+			"name": "🔗 Webhooks",
+			"item": [
+				{
+					"name": "Webhook Stripe",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Stripe-Signature",
+								"value": "t=1234567890,v1=abc123...",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"evt_1234567890\",\n  \"object\": \"event\",\n  \"api_version\": \"2020-08-27\",\n  \"created\": 1234567890,\n  \"data\": {\n    \"object\": {\n      \"id\": \"pi_1234567890\",\n      \"object\": \"payment_intent\",\n      \"amount\": 120000,\n      \"currency\": \"eur\",\n      \"status\": \"succeeded\"\n    }\n  },\n  \"livemode\": false,\n  \"pending_webhooks\": 1,\n  \"request\": {\n    \"id\": \"req_1234567890\",\n    \"idempotency_key\": null\n  },\n  \"type\": \"payment_intent.succeeded\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/webhooks/payment/stripe",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"webhooks",
+								"payment",
+								"stripe"
+							]
+						},
+						"description": "Webhook pour les notifications de paiement Stripe"
+					},
+					"response": []
+				},
+				{
+					"name": "Webhook PayPal",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"WH-1234567890\",\n  \"event_type\": \"PAYMENT.CAPTURE.COMPLETED\",\n  \"create_time\": \"2024-01-15T10:00:00Z\",\n  \"resource_type\": \"capture\",\n  \"resource\": {\n    \"id\": \"1AB23456CD789012\",\n    \"amount\": {\n      \"currency_code\": \"EUR\",\n      \"value\": \"1200.00\"\n    },\n    \"status\": \"COMPLETED\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/webhooks/payment/paypal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"webhooks",
+								"payment",
+								"paypal"
+							]
+						},
+						"description": "Webhook pour les notifications de paiement PayPal"
+					},
+					"response": []
+				}
+			],
+			"description": "Webhooks pour les notifications de paiement"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Script de pré-requête pour gérer l'authentification automatique",
+					"if (pm.request.headers.has('Authorization')) {",
+					"    const token = pm.environment.get('auth_token');",
+					"    if (token) {",
+					"        pm.request.headers.upsert({",
+					"            key: 'Authorization',",
+					"            value: `Bearer ${token}`",
+					"        });",
+					"    }",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Tests automatiques pour les réponses",
+					"pm.test('Status code is 200 or 201', function () {",
+					"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+					"});",
+					"",
+					"pm.test('Response has success property', function () {",
+					"    const jsonData = pm.response.json();",
+					"    pm.expect(jsonData).to.have.property('success');",
+					"});",
+					"",
+					"// Sauvegarder le token d'authentification automatiquement",
+					"if (pm.request.url.path.includes('/login') && pm.response.code === 200) {",
+					"    const jsonData = pm.response.json();",
+					"    if (jsonData.data && jsonData.data.token) {",
+					"        pm.environment.set('auth_token', jsonData.data.token);",
+					"    }",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://api.autotravelbridge.com",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "booking_reference",
+			"value": "BK1703123456ABC123",
+			"type": "string"
+		},
+		{
+			"key": "booking_id",
+			"value": "123",
+			"type": "string"
+		},
+		{
+			"key": "payment_reference",
+			"value": "PAY1703123456XYZ789",
+			"type": "string"
+		},
+		{
+			"key": "payment_id",
+			"value": "456",
+			"type": "string"
+		}
+	]
+} 
